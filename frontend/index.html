@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Upload Invoice</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+text-align:center;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:500px;
+margin:auto;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+button{
+padding:12px 25px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#5a67d8;
+}
+
+img{
+margin-top:15px;
+max-width:350px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Upload Invoice</h2>
+
+<input type="file" id="fileInput" onchange="previewImage(event)">
+
+<br><br>
+
+<button onclick="uploadInvoice()">Extract Invoice</button>
+
+<div id="loading" style="display:none;">Processing Invoice...</div>
+
+<h3>Preview</h3>
+<div id="preview"></div>
+
+<h3>Extracted Invoice</h3>
+<div id="result"></div>
+
+<h3>Detected Fields</h3>
+<div id="annotated"></div>
+
+</div>
+
+<script>
+
+function previewImage(event){
+
+let reader = new FileReader()
+
+reader.onload = function(){
+
+document.getElementById("preview").innerHTML =
+"<img src='" + reader.result + "'>"
+
+}
+
+reader.readAsDataURL(event.target.files[0])
+
+}
+
+async function uploadInvoice(){
+
+let fileInput = document.getElementById("fileInput")
+
+let file = fileInput.files[0]
+
+let formData = new FormData()
+
+formData.append("file", file)
+
+document.getElementById("loading").style.display="block"
+
+let response = await fetch("/upload-invoice",{
+
+method:"POST",
+body:formData
+
+})
+
+let data = await response.json()
+
+document.getElementById("loading").style.display="none"
+
+document.getElementById("result").innerHTML =
+
+"<p><b>Vendor:</b> " + data.invoice.vendor + "</p>" +
+"<p><b>Invoice Number:</b> " + data.invoice.invoice_number + "</p>" +
+"<p><b>Date:</b> " + data.invoice.date + "</p>" +
+"<p><b>Amount:</b> " + data.invoice.amount + "</p>"
+
+document.getElementById("annotated").innerHTML =
+"<img src='/data/annotated_invoice.png'>"
+
+}
+
+</script>
+
+</body>
+
+</html>

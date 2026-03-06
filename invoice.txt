@@ -1,0 +1,4 @@
+Vendor: ABC Exporters
+Invoice Number: INV-101
+Date: 10 March 2026
+Amount: 45000

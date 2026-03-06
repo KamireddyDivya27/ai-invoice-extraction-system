@@ -1,0 +1,22 @@
+ID,Vendor,Invoice Number,Date,Amount
+1,"ABC Exporters","INV-101","10 March 2026",45000
+2,"ABC Exporters","INV-101","10 March 2026",45000
+3,,,,
+4,ABC Expovters,INV-101,10 March 2026,
+5,ABC Expovters,INV-101,10 March 2026,
+6,ABC Expovters,INV-101,10 March 2026,
+7,ABC Expovters,INV-101,10 March 2026,
+8,ABC Expovters,INV-101,10 March 2026,
+9,ABC Expovters,INV-101,10 March 2026,
+10,ABC Expovters,INV-101,10 March 2026,
+11,ABC Expovters,INV-101,10 March 2026,
+12,ABC Expovters,INV-101,10 March 2026,
+13,ABC Expovters,INV-101,10 March 2026,2026
+14,ABC Expovters,Vendor: ABC Expovters,10 March 2026,10
+15,ABC Expovters,INV-101,10 March 2026,
+16,ABC Expovters Invoice Number,ABC Expovters Invoice Number,ABC Expovters Invoice Number,0
+17,ABC Expovters,INV-101,10 March 2026,0
+18,ABC Expovters,INV-101,10 March 2026,0
+19,ABC Expovters,INV-101,10 March 2026,45000
+20,ABC Exporters,INV-101,10 March 2026,45000
+21,ABC Exporters,INV-101,10 March 2026,45000

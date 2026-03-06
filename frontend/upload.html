@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>AI Invoice Extraction</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(135deg,#667eea,#764ba2);
+color:white;
+text-align:center;
+}
+
+.container{
+margin-top:120px;
+}
+
+button{
+padding:15px 30px;
+margin:15px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:white;
+color:#667eea;
+font-weight:bold;
+}
+
+button:hover{
+background:#f0f0f0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Invoice Extraction System</h1>
+
+<p>Upload invoices and automatically extract structured data</p>
+
+<button onclick="goUpload()">Upload Invoice</button>
+
+<button onclick="goDashboard()">View Dashboard</button>
+
+</div>
+
+<script>
+
+function goUpload(){
+window.location.href="/upload"
+}
+
+function goDashboard(){
+window.location.href="/dashboard"
+}
+
+</script>
+
+</body>
+
+</html>
